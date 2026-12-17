@@ -2,7 +2,7 @@
   "name": "apmonitor-language",
   "displayName": "APMonitor Language Support",
   "description": "APMonitor (.apm) language support: syntax highlighting, structural diagnostics, outline, hover, completion, snippets, and running models with the local APMonitor executable.",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "publisher": "local",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -60,7 +60,7 @@
     "commands": [
       {
         "command": "apmonitor.runModel",
-        "title": "Run APMonitor Model with GEKKO",
+        "title": "Run APMonitor Model",
         "category": "APMonitor",
         "icon": {
           "light": "./images/run-light.svg",

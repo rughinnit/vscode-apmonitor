@@ -32,7 +32,7 @@ of the file, similar to running a Python file.
   - `apm-minimize`
   - `apm-maximize`
   - `apm-lp-template`
-- Command **APMonitor: Run Model with GEKKO** to run the active `.apm` file
+- Command **APMonitor: Run APMonitor Model** to run the active `.apm` file
   directly with the local APMonitor executable (`apm.exe` on Windows, `apm` on
   Linux/macOS) and display the results in the `APMonitor` Output panel.
 
@@ -47,7 +47,7 @@ syntax supported by the GEKKO/APMonitor solver can be run.
   `apmonitor.pythonPath`, then falls back to `apm` on `PATH`.
 - `apmonitor.pythonPath`: Python command, default `python`. Used only to locate
   the APMonitor executable bundled with GEKKO when `apmonitor.apmPath` is empty.
-- `apmonitor.showCodeLens`: show the "Run APMonitor Model with GEKKO" CodeLens
+- `apmonitor.showCodeLens`: show the "Run APMonitor Model" CodeLens
   at the top of `.apm` files, default `true`.
 - `apmonitor.solver`:
   - `3` = IPOPT (default for continuous LP/NLP),
@@ -63,12 +63,12 @@ Run these commands from the extension project folder (the folder containing
 ```powershell
 cd vscode-apmonitor
 npx.cmd --yes @vscode/vsce package --no-dependencies
-code --install-extension .\apmonitor-language-0.3.3.vsix
+code --install-extension .\apmonitor-language-0.3.4.vsix
 ```
 
 On Windows PowerShell, `npx.cmd` avoids execution-policy issues with `npx.ps1`.
 If `code` is not on PATH, use the full path to `code.cmd`, for example
-`& "C:\Program Files\Microsoft VS Code\bin\code.cmd" --install-extension .\apmonitor-language-0.3.3.vsix`.
+`& "C:\Program Files\Microsoft VS Code\bin\code.cmd" --install-extension .\apmonitor-language-0.3.4.vsix`.
 
 Alternatively, open VS Code, press `Ctrl+Shift+P`, choose **Extensions: Install
 from VSIX...**, and select the `.vsix` file.
@@ -77,9 +77,9 @@ from VSIX...**, and select the `.vsix` file.
 
 1. Open an `.apm` file.
 2. Click the Run action in the editor Run menu, click the CodeLens
-   **Run APMonitor Model with GEKKO**, or right-click and choose
-   **Run APMonitor Model with GEKKO**.
-3. Alternatively press `Ctrl+Shift+P` and choose **APMonitor: Run Model with GEKKO**.
+   **Run APMonitor Model**, or right-click and choose
+   **Run APMonitor Model**.
+3. Alternatively press `Ctrl+Shift+P` and choose **APMonitor: Run APMonitor Model**.
 4. View the results in the **Output -> APMonitor** panel.
 
 The extension copies the `.apm` file into a temporary working directory, writes

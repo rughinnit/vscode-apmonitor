@@ -444,7 +444,7 @@ function activate(context) {
       const enabled = vscode.workspace.getConfiguration("apmonitor").get("showCodeLens", true);
       if (!enabled) return [];
       return [new vscode.CodeLens(new vscode.Range(0, 0, 0, 0), {
-        title: "Run APMonitor Model with GEKKO",
+        title: "Run APMonitor Model",
         command: "apmonitor.runModel"
       })];
     }
