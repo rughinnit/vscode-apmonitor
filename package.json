@@ -2,7 +2,7 @@
   "name": "apmonitor-language",
   "displayName": "APMonitor Language Support",
   "description": "APMonitor (.apm) language support: syntax highlighting, structural diagnostics, outline, hover, completion, snippets, and running models with the local APMonitor executable.",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "publisher": "local",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -120,6 +120,13 @@
           ],
           "default": 3,
           "description": "APMonitor solver used when running a model."
+        },
+        "apmonitor.imode": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9,
+          "default": 3,
+          "description": "APMonitor IMODE written to model.dbs as APM.IMODE (default 3 = steady-state optimization; use 6 for dynamic control/optimization or 7 for sequential dynamic simulation)."
         }
       }
     }

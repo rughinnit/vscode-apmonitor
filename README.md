@@ -54,6 +54,9 @@ syntax supported by the GEKKO/APMonitor solver can be run.
   - `1` = APOPT (for integer/MILP models).
   - If `3` is selected but the model contains APMonitor integer variables
     (`int_...`), the Run command automatically switches to APOPT (`1`).
+- `apmonitor.imode`: APMonitor `IMODE` written to `model.dbs` as
+  `APM.IMODE`, default `3` (steady-state optimization). Use `6` for dynamic
+  control/optimization or `7` for sequential dynamic simulation.
 
 ## Installing from VSIX
 
@@ -63,12 +66,12 @@ Run these commands from the extension project folder (the folder containing
 ```powershell
 cd vscode-apmonitor
 npx.cmd --yes @vscode/vsce package --no-dependencies
-code --install-extension .\apmonitor-language-0.3.4.vsix
+code --install-extension .\apmonitor-language-0.3.5.vsix
 ```
 
 On Windows PowerShell, `npx.cmd` avoids execution-policy issues with `npx.ps1`.
 If `code` is not on PATH, use the full path to `code.cmd`, for example
-`& "C:\Program Files\Microsoft VS Code\bin\code.cmd" --install-extension .\apmonitor-language-0.3.4.vsix`.
+`& "C:\Program Files\Microsoft VS Code\bin\code.cmd" --install-extension .\apmonitor-language-0.3.5.vsix`.
 
 Alternatively, open VS Code, press `Ctrl+Shift+P`, choose **Extensions: Install
 from VSIX...**, and select the `.vsix` file.
@@ -83,9 +86,9 @@ from VSIX...**, and select the `.vsix` file.
 4. View the results in the **Output -> APMonitor** panel.
 
 The extension copies the `.apm` file into a temporary working directory, writes
-`model.dbs` with `APM.SOLVER`, runs the APMonitor executable, and reads the
-results from `results.json`. Result keys follow the APMonitor output naming, for
-example `model_name.x`.
+`model.dbs` with `APM.SOLVER` and `APM.IMODE`, runs the APMonitor executable, and
+reads the results from `results.json`. Result keys follow the APMonitor output
+naming, for example `model_name.x`.
 
 ## APMonitor documentation references
 

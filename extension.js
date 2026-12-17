@@ -303,7 +303,7 @@ async function findApmExecutable(pythonPath) {
   return { executable: process.platform === "win32" ? "apm.exe" : "apm", source: "PATH" };
 }
 
-function runApmModel(filePath, apmExecutable, solver) {
+function runApmModel(filePath, apmExecutable, solver, imode) {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "apmonitor-"));
   const modelName = "model";
   const modelFile = `${modelName}.apm`;
@@ -313,7 +313,7 @@ function runApmModel(filePath, apmExecutable, solver) {
     try {
       const modelText = fs.readFileSync(filePath, "utf8");
       fs.writeFileSync(path.join(workDir, modelFile), modelText, "utf8");
-      fs.writeFileSync(path.join(workDir, dbsFile), `APM.SOLVER = ${solver}\n`, "utf8");
+      fs.writeFileSync(path.join(workDir, dbsFile), `APM.SOLVER = ${solver}\nAPM.IMODE = ${imode}\n`, "utf8");
 
       let runResult;
       try {
@@ -379,6 +379,10 @@ async function runCurrentModel(output) {
   const config = vscode.workspace.getConfiguration("apmonitor");
   const pythonPath = config.get("pythonPath", "python");
   const configuredSolver = config.get("solver", 3);
+  const configuredImode = Number(config.get("imode", 3));
+  const imode = Number.isInteger(configuredImode) && configuredImode >= 1 && configuredImode <= 9
+    ? configuredImode
+    : 3;
   // APMonitor marks integer variables with the int_ prefix. IPOPT does not
   // enforce integrality, so select APOPT automatically when the model contains them.
   const hasIntegerVariables = /\bint_[A-Za-z0-9_]*\b/.test(document.getText());
@@ -394,11 +398,12 @@ async function runCurrentModel(output) {
   }, async () => {
     try {
       const apmInfo = await findApmExecutable(pythonPath);
-      const result = await runApmModel(document.fileName, apmInfo.executable, solver);
+      const result = await runApmModel(document.fileName, apmInfo.executable, solver, imode);
       output.show(true);
       output.appendLine(`File       : ${document.fileName}`);
       output.appendLine(`Executable : ${apmInfo.executable} (${apmInfo.source})`);
       output.appendLine(`Solver     : ${solverNote}`);
+      output.appendLine(`IMODE      : ${imode}`);
       output.appendLine(`Status     : ${result.appstatus === 1 ? "success" : `code ${result.appstatus}`}`);
       output.appendLine(`Objective  : ${result.objective}`);
       output.appendLine("Variable results:");
