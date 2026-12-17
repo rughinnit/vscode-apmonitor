@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "APMonitor",
+  "scopeName": "source.apmonitor",
+  "patterns": [
+    {
+      "name": "comment.line.apmonitor",
+      "match": "[!%#].*$"
+    },
+    {
+      "name": "keyword.control.section.apmonitor",
+      "match": "\\b(Model|End\\s+Model|Variables|End\\s+Variables|Parameters|End\\s+Parameters|Constants|End\\s+Constants|Equations|End\\s+Equations|Intermediates|End\\s+Intermediates|Connections|End\\s+Connections|Objects|End\\s+Objects|Compounds|End\\s+Compounds|File|End\\s+File)\\b"
+    },
+    {
+      "name": "keyword.control.objective.apmonitor",
+      "match": "\\b(minimize|maximize)\\b"
+    },
+    {
+      "name": "support.function.apmonitor",
+      "match": "\\b(abs|exp|log10|log|sqrt|sinh|cosh|tanh|sin|cos|tan|asin|acos|atan|erf|erfc|sigmd)\\b"
+    },
+    {
+      "name": "constant.language.boolean.apmonitor",
+      "match": "\\b(true|false)\\b"
+    },
+    {
+      "name": "constant.numeric.apmonitor",
+      "match": "\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+    },
+    {
+      "name": "keyword.operator.apmonitor",
+      "match": ">=|<=|==|>|<|=|\\+|-|\\*|/|\\^|&"
+    },
+    {
+      "name": "variable.other.apmonitor",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)?\\b"
+    }
+  ]
+}

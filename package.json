@@ -1,0 +1,127 @@
+{
+  "name": "apmonitor-language",
+  "displayName": "APMonitor Language Support",
+  "description": "APMonitor (.apm) language support: syntax highlighting, structural diagnostics, outline, hover, completion, snippets, and running models with the local APMonitor executable.",
+  "version": "0.3.3",
+  "publisher": "local",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rughinnit/vscode-apmonitor"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "apm",
+    "apmonitor",
+    "gekko",
+    "optimization"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:apmonitor"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "apmonitor",
+        "aliases": [
+          "APMonitor",
+          "apm"
+        ],
+        "extensions": [
+          ".apm"
+        ],
+        "icon": {
+          "light": "./images/apm-file-icon.png",
+          "dark": "./images/apm-file-icon.png"
+        },
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "apmonitor",
+        "scopeName": "source.apmonitor",
+        "path": "./syntaxes/apm.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "apmonitor",
+        "path": "./snippets/apm.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "apmonitor.runModel",
+        "title": "Run APMonitor Model with GEKKO",
+        "category": "APMonitor",
+        "icon": {
+          "light": "./images/run-light.svg",
+          "dark": "./images/run-dark.svg"
+        }
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "apmonitor.runModel",
+          "when": "editorLangId == apmonitor",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "apmonitor.runModel",
+          "when": "editorLangId == apmonitor",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "apmonitor.runModel",
+          "when": "editorLangId == apmonitor"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "APMonitor",
+      "properties": {
+        "apmonitor.apmPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path or command name of the APMonitor executable (apm.exe on Windows, apm on Linux/macOS). When empty, the extension locates the executable in the GEKKO package for apmonitor.pythonPath and falls back to apm on PATH."
+        },
+        "apmonitor.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Python command used only to locate the APMonitor executable bundled with GEKKO when apmonitor.apmPath is empty."
+        },
+        "apmonitor.showCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a clickable Run APMonitor Model CodeLens at the top of .apm files."
+        },
+        "apmonitor.solver": {
+          "type": "number",
+          "enum": [
+            3,
+            1
+          ],
+          "enumDescriptions": [
+            "3 = IPOPT (default for continuous LP/NLP)",
+            "1 = APOPT (supports integer/MILP models)"
+          ],
+          "default": 3,
+          "description": "APMonitor solver used when running a model."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "APMonitor model skeleton": {
+    "prefix": "apm-model",
+    "body": [
+      "Model ${1:model_name}",
+      "  Variables",
+      "    ${2:x} >= 0",
+      "  End Variables",
+      "",
+      "  Equations",
+      "    ${3:minimize ${2:x}}",
+      "  End Equations",
+      "End Model"
+    ],
+    "description": "Basic APMonitor model skeleton"
+  },
+  "APMonitor variables block": {
+    "prefix": "apm-variables",
+    "body": [
+      "Variables",
+      "  ${1:x} >= 0",
+      "End Variables"
+    ],
+    "description": "APMonitor Variables block"
+  },
+  "APMonitor equations block": {
+    "prefix": "apm-equations",
+    "body": [
+      "Equations",
+      "  ${1:10*x + 15*y >= 100}",
+      "End Equations"
+    ],
+    "description": "APMonitor Equations block"
+  },
+  "APMonitor minimize": {
+    "prefix": "apm-minimize",
+    "body": [
+      "minimize ${1:80*x + 95*y}"
+    ],
+    "description": "APMonitor minimize statement"
+  },
+  "APMonitor maximize": {
+    "prefix": "apm-maximize",
+    "body": [
+      "maximize ${1:x + y}"
+    ],
+    "description": "APMonitor maximize statement"
+  },
+  "APMonitor LP template": {
+    "prefix": "apm-lp-template",
+    "body": [
+      "Model ${1:model_name}",
+      "  Variables",
+      "    ${2:x} >= 0",
+      "    ${3:y} >= 0",
+      "  End Variables",
+      "",
+      "  Equations",
+      "    ${4:a1*x + b1*y} >= ${5:c1}",
+      "    ${6:a2*x + b2*y} >= ${7:c2}",
+      "",
+      "    minimize ${8:c1*x + c2*y}",
+      "  End Equations",
+      "End Model"
+    ],
+    "description": "Generic APMonitor Linear Programming model template"
+  }
+}
