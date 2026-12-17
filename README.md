@@ -54,9 +54,21 @@ syntax supported by the GEKKO/APMonitor solver can be run.
   - `1` = APOPT (for integer/MILP models).
   - If `3` is selected but the model contains APMonitor integer variables
     (`int_...`), the Run command automatically switches to APOPT (`1`).
-- `apmonitor.imode`: APMonitor `IMODE` written to `model.dbs` as
-  `APM.IMODE`, default `3` (steady-state optimization). Use `6` for dynamic
-  control/optimization or `7` for sequential dynamic simulation.
+- `apmonitor.imode`: APMonitor `IMODE` written to `model.dbs` as `APM.IMODE`,
+  default `3`. Modes `1`-`3` are steady state (derivatives are zero), `4`-`6`
+  are simultaneous dynamic (the whole horizon is solved together), and `7`-`9`
+  are sequential dynamic (time steps are solved one after another):
+  - `1` = SS: steady-state simulation (square problem),
+  - `2` = MPU: steady-state model parameter update/estimation,
+  - `3` = RTO: steady-state real-time optimization,
+  - `4` = SIM: dynamic simulation, simultaneous,
+  - `5` = EST: dynamic estimation (moving horizon), simultaneous,
+  - `6` = CTL: dynamic control/optimization, simultaneous,
+  - `7` = SQS: dynamic simulation, sequential,
+  - `8` = SQE: dynamic estimation, sequential,
+  - `9` = SQO: dynamic control/optimization, sequential.
+  Simulation modes (`1`, `4`, `7`) require a square problem with no
+  optimization degrees of freedom.
 
 ## Installing from VSIX
 
@@ -66,12 +78,12 @@ Run these commands from the extension project folder (the folder containing
 ```powershell
 cd vscode-apmonitor
 npx.cmd --yes @vscode/vsce package --no-dependencies
-code --install-extension .\apmonitor-language-0.3.5.vsix
+code --install-extension .\apmonitor-language-0.3.6.vsix
 ```
 
 On Windows PowerShell, `npx.cmd` avoids execution-policy issues with `npx.ps1`.
 If `code` is not on PATH, use the full path to `code.cmd`, for example
-`& "C:\Program Files\Microsoft VS Code\bin\code.cmd" --install-extension .\apmonitor-language-0.3.5.vsix`.
+`& "C:\Program Files\Microsoft VS Code\bin\code.cmd" --install-extension .\apmonitor-language-0.3.6.vsix`.
 
 Alternatively, open VS Code, press `Ctrl+Shift+P`, choose **Extensions: Install
 from VSIX...**, and select the `.vsix` file.
