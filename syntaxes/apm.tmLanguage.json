@@ -9,31 +9,35 @@
     },
     {
       "name": "keyword.control.section.apmonitor",
-      "match": "\\b(Model|End\\s+Model|Variables|End\\s+Variables|Parameters|End\\s+Parameters|Constants|End\\s+Constants|Equations|End\\s+Equations|Intermediates|End\\s+Intermediates|Connections|End\\s+Connections|Objects|End\\s+Objects|Compounds|End\\s+Compounds|File|End\\s+File)\\b"
+      "match": "(?i)\\b(?:Model|End\\s+Model|Variables|End\\s+Variables|Parameters|End\\s+Parameters|Constants|End\\s+Constants|Equations|End\\s+Equations|Intermediates|End\\s+Intermediates|Connections|End\\s+Connections|Objects|End\\s+Objects|Compounds|End\\s+Compounds|File|End\\s+File)\\b"
+    },
+    {
+      "name": "keyword.other.apmonitor",
+      "match": "(?i)\\bAs\\b"
     },
     {
       "name": "keyword.control.objective.apmonitor",
-      "match": "\\b(minimize|maximize)\\b"
+      "match": "(?i)\\b(?:minimize|maximize)\\b"
     },
     {
       "name": "support.function.apmonitor",
-      "match": "\\b(abs|exp|log10|log|sqrt|sinh|cosh|tanh|sin|cos|tan|asin|acos|atan|erf|erfc|sigmd)\\b"
+      "match": "(?i)\\b(?:abs|exp|log10|log|sqrt|sinh|cosh|tanh|sin|cos|tan|asin|acos|atan|erf|erfc|sigmd)\\b(?=\\s*\\()"
     },
     {
-      "name": "constant.language.boolean.apmonitor",
-      "match": "\\b(true|false)\\b"
+      "name": "keyword.operator.differential.apmonitor",
+      "match": "\\$"
     },
     {
       "name": "constant.numeric.apmonitor",
-      "match": "\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+      "match": "(?:\\b\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?\\b"
     },
     {
       "name": "keyword.operator.apmonitor",
-      "match": ">=|<=|==|>|<|=|\\+|-|\\*|/|\\^|&"
+      "match": ">=|<=|==|>|<|=|\\+|-|\\*|/|\\^|&|:"
     },
     {
       "name": "variable.other.apmonitor",
-      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)?\\b"
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_*][A-Za-z0-9_*]*)*\\b"
     }
   ]
 }

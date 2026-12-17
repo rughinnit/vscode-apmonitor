@@ -3,16 +3,40 @@
     "prefix": "apm-model",
     "body": [
       "Model ${1:model_name}",
+      "  Parameters",
+      "    ${2:p} = 1",
+      "  End Parameters",
+      "",
       "  Variables",
-      "    ${2:x} >= 0",
+      "    ${3:x} >= 0",
       "  End Variables",
       "",
       "  Equations",
-      "    ${3:minimize ${2:x}}",
+      "    ${4:x = p}",
+      "",
+      "    minimize ${5:x}",
       "  End Equations",
       "End Model"
     ],
     "description": "Basic APMonitor model skeleton"
+  },
+  "APMonitor constants block": {
+    "prefix": "apm-constants",
+    "body": [
+      "Constants",
+      "  ${1:k} = ${2:1.0}",
+      "End Constants"
+    ],
+    "description": "APMonitor Constants block"
+  },
+  "APMonitor parameters block": {
+    "prefix": "apm-parameters",
+    "body": [
+      "Parameters",
+      "  ${1:p} = ${2:1}",
+      "End Parameters"
+    ],
+    "description": "APMonitor Parameters block"
   },
   "APMonitor variables block": {
     "prefix": "apm-variables",
@@ -31,6 +55,51 @@
       "End Equations"
     ],
     "description": "APMonitor Equations block"
+  },
+  "APMonitor intermediates block": {
+    "prefix": "apm-intermediates",
+    "body": [
+      "Intermediates",
+      "  ${1:y} = ${2:x^2 + 1}",
+      "End Intermediates"
+    ],
+    "description": "APMonitor Intermediates block"
+  },
+  "APMonitor connections block": {
+    "prefix": "apm-connections",
+    "body": [
+      "Connections",
+      "  ${1:model_var} = ${2:object_name.field}",
+      "End Connections"
+    ],
+    "description": "APMonitor Connections block"
+  },
+  "APMonitor objects block": {
+    "prefix": "apm-objects",
+    "body": [
+      "Objects",
+      "  ${1:exchanger} = ${2:Vessel}",
+      "End Objects"
+    ],
+    "description": "APMonitor Objects block"
+  },
+  "APMonitor compounds block": {
+    "prefix": "apm-compounds",
+    "body": [
+      "Compounds",
+      "  ${1:water}",
+      "End Compounds"
+    ],
+    "description": "APMonitor Compounds block"
+  },
+  "APMonitor file block": {
+    "prefix": "apm-file",
+    "body": [
+      "File ${1:apopt.opt}",
+      "  ${2:max_iter 100}",
+      "End File"
+    ],
+    "description": "APMonitor inline File block written when the model is compiled"
   },
   "APMonitor minimize": {
     "prefix": "apm-minimize",
@@ -64,5 +133,41 @@
       "End Model"
     ],
     "description": "Generic APMonitor Linear Programming model template"
+  },
+  "APMonitor dynamic model template": {
+    "prefix": "apm-dynamic-template",
+    "body": [
+      "Model ${1:model_name}",
+      "  Parameters",
+      "    ${2:tau} = 5",
+      "  End Parameters",
+      "",
+      "  Variables",
+      "    ${3:x} = ${4:1}",
+      "  End Variables",
+      "",
+      "  Equations",
+      "    ${2:tau} * \\$${3:x} = -${3:x} + ${5:1}",
+      "  End Equations",
+      "End Model"
+    ],
+    "description": "Generic APMonitor dynamic model template (differential state via $)"
+  },
+  "APMonitor integer template": {
+    "prefix": "apm-integer-template",
+    "body": [
+      "Model ${1:model_name}",
+      "  Variables",
+      "    ${2:int_x} >= 0 <= 1",
+      "    ${3:y} >= 0",
+      "  End Variables",
+      "",
+      "  Equations",
+      "    ${3:y} = ${2:int_x} * 2 + 1",
+      "    minimize ${3:y}",
+      "  End Equations",
+      "End Model"
+    ],
+    "description": "Generic APMonitor integer/binary model template (use APOPT solver)"
   }
 }

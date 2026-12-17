@@ -3,25 +3,43 @@
     "lineComment": "!"
   },
   "brackets": [
-    ["(", ")"],
-    ["[", "]"]
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ]
   ],
   "autoClosingPairs": [
-    { "open": "(", "close": ")" },
-    { "open": "[", "close": "]" }
+    {
+      "open": "(",
+      "close": ")"
+    },
+    {
+      "open": "[",
+      "close": "]"
+    }
   ],
   "surroundingPairs": [
-    ["(", ")"],
-    ["[", "]"]
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ]
   ],
   "folding": {
     "markers": {
-      "start": "^\\s*(Model|Variables|Parameters|Constants|Equations|Intermediates|Connections|Objects|Compounds|File)\\b",
-      "end": "^\\s*End\\s+(Model|Variables|Parameters|Constants|Equations|Intermediates|Connections|Objects|Compounds|File)\\b"
+      "start": "^\\s*(?:[Mm][Oo][Dd][Ee][Ll]|[Vv][Aa][Rr][Ii][Aa][Bb][Ll][Ee][Ss]|[Pp][Aa][Rr][Aa][Mm][Ee][Tt][Ee][Rr][Ss]|[Cc][Oo][Nn][Ss][Tt][Aa][Nn][Tt][Ss]|[Ee][Qq][Uu][Aa][Tt][Ii][Oo][Nn][Ss]|[Ii][Nn][Tt][Ee][Rr][Mm][Ee][Dd][Ii][Aa][Tt][Ee][Ss]|[Cc][Oo][Nn][Nn][Ee][Cc][Tt][Ii][Oo][Nn][Ss]|[Oo][Bb][Jj][Ee][Cc][Tt][Ss]|[Cc][Oo][Mm][Pp][Oo][Uu][Nn][Dd][Ss]|[Ff][Ii][Ll][Ee])\\b",
+      "end": "^\\s*[Ee][Nn][Dd]\\s+(?:[Mm][Oo][Dd][Ee][Ll]|[Vv][Aa][Rr][Ii][Aa][Bb][Ll][Ee][Ss]|[Pp][Aa][Rr][Aa][Mm][Ee][Tt][Ee][Rr][Ss]|[Cc][Oo][Nn][Ss][Tt][Aa][Nn][Tt][Ss]|[Ee][Qq][Uu][Aa][Tt][Ii][Oo][Nn][Ss]|[Ii][Nn][Tt][Ee][Rr][Mm][Ee][Dd][Ii][Aa][Tt][Ee][Ss]|[Cc][Oo][Nn][Nn][Ee][Cc][Tt][Ii][Oo][Nn][Ss]|[Oo][Bb][Jj][Ee][Cc][Tt][Ss]|[Cc][Oo][Mm][Pp][Oo][Uu][Nn][Dd][Ss]|[Ff][Ii][Ll][Ee])\\b"
     }
   },
   "indentationRules": {
-    "increaseIndentPattern": "^\\s*(Model|Variables|Parameters|Constants|Equations|Intermediates|Connections|Objects|Compounds|File)\\b",
-    "decreaseIndentPattern": "^\\s*End\\s+(Model|Variables|Parameters|Constants|Equations|Intermediates|Connections|Objects|Compounds|File)\\b"
+    "increaseIndentPattern": "^\\s*(?:[Mm][Oo][Dd][Ee][Ll]|[Vv][Aa][Rr][Ii][Aa][Bb][Ll][Ee][Ss]|[Pp][Aa][Rr][Aa][Mm][Ee][Tt][Ee][Rr][Ss]|[Cc][Oo][Nn][Ss][Tt][Aa][Nn][Tt][Ss]|[Ee][Qq][Uu][Aa][Tt][Ii][Oo][Nn][Ss]|[Ii][Nn][Tt][Ee][Rr][Mm][Ee][Dd][Ii][Aa][Tt][Ee][Ss]|[Cc][Oo][Nn][Nn][Ee][Cc][Tt][Ii][Oo][Nn][Ss]|[Oo][Bb][Jj][Ee][Cc][Tt][Ss]|[Cc][Oo][Mm][Pp][Oo][Uu][Nn][Dd][Ss]|[Ff][Ii][Ll][Ee])\\b",
+    "decreaseIndentPattern": "^\\s*[Ee][Nn][Dd]\\s+(?:[Mm][Oo][Dd][Ee][Ll]|[Vv][Aa][Rr][Ii][Aa][Bb][Ll][Ee][Ss]|[Pp][Aa][Rr][Aa][Mm][Ee][Tt][Ee][Rr][Ss]|[Cc][Oo][Nn][Ss][Tt][Aa][Nn][Tt][Ss]|[Ee][Qq][Uu][Aa][Tt][Ii][Oo][Nn][Ss]|[Ii][Nn][Tt][Ee][Rr][Mm][Ee][Dd][Ii][Aa][Tt][Ee][Ss]|[Cc][Oo][Nn][Nn][Ee][Cc][Tt][Ii][Oo][Nn][Ss]|[Oo][Bb][Jj][Ee][Cc][Tt][Ss]|[Cc][Oo][Mm][Pp][Oo][Uu][Nn][Dd][Ss]|[Ff][Ii][Ll][Ee])\\b"
   }
 }
